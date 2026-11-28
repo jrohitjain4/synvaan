@@ -1,0 +1,194 @@
+.synvaan-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(26, 22, 32, 0.58);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 1000;
+  animation: synvaanFadeIn 0.2s ease;
+}
+
+.synvaan-modal {
+  width: 100%;
+  max-width: 500px;
+  background: #ffffff;
+  border-radius: 24px;
+  padding: 32px;
+  position: relative;
+  box-shadow: 0 24px 64px rgba(26, 22, 32, 0.24);
+  border: 1px solid rgba(175, 20, 105, 0.12);
+  animation: synvaanSlideUp 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.synvaan-modal::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 24px;
+  right: 24px;
+  height: 4px;
+  border-radius: 0 0 4px 4px;
+  background: linear-gradient(90deg, #af1469 0%, #e76b2c 100%);
+}
+
+.synvaan-modal-close {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #f7eef2;
+  color: #3a3640;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.synvaan-modal-close:hover {
+  background: #af1469;
+  color: #ffffff;
+}
+
+.synvaan-modal-eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.4px;
+  color: #af1469;
+  margin-bottom: 6px;
+}
+
+.synvaan-modal-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: #1f1b24;
+  margin-bottom: 6px;
+}
+
+.synvaan-modal-subtitle {
+  font-size: 14px;
+  color: #6b6370;
+  margin-bottom: 22px;
+}
+
+.synvaan-modal-field {
+  margin-bottom: 16px;
+}
+
+.synvaan-modal-field label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: #2f2d35;
+  margin-bottom: 6px;
+}
+
+.synvaan-modal-field label span {
+  color: #9e95a3;
+  font-weight: 400;
+  font-size: 12px;
+}
+
+.synvaan-modal-field input,
+.synvaan-modal-field select,
+.synvaan-modal-field textarea {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1.5px solid #e6dde2;
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 14px;
+  color: #1f1b24;
+  background: #fcfbfc;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.synvaan-modal-field input:focus,
+.synvaan-modal-field select:focus,
+.synvaan-modal-field textarea:focus {
+  outline: none;
+  border-color: #af1469;
+  background: #ffffff;
+}
+
+.synvaan-modal-error {
+  background: #fff1f2;
+  color: #be123c;
+  border: 1px solid #fecdd3;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 13px;
+  margin-bottom: 14px;
+}
+
+.synvaan-modal-submit {
+  width: 100%;
+  padding: 13px 22px;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #af1469 0%, #e76b2c 100%);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(175, 20, 105, 0.25);
+  transition: transform 0.2s, opacity 0.2s;
+}
+
+.synvaan-modal-submit:hover:not(:disabled) {
+  transform: translateY(-1px);
+  opacity: 0.96;
+}
+
+.synvaan-modal-submit:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.synvaan-modal-success {
+  text-align: center;
+  padding: 20px 8px;
+}
+
+.synvaan-success-icon {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #af1469 0%, #e76b2c 100%);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 16px;
+}
+
+.synvaan-modal-success h3 {
+  font-size: 22px;
+  font-weight: 700;
+  color: #1f1b24;
+  margin-bottom: 8px;
+}
+
+.synvaan-modal-success p {
+  font-size: 14px;
+  color: #5c5563;
+  margin-bottom: 22px;
+}
+
+@keyframes synvaanFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes synvaanSlideUp {
+  from { opacity: 0; transform: translateY(14px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
