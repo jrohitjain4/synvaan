@@ -19,10 +19,7 @@ export default function Header() {
                 fontWeight: 800,
                 fontSize: '20px',
                 letterSpacing: '0.8px',
-                background: 'linear-gradient(135deg, #af1469 0%, #e76b2c 100%)',
-                WebkitBackgroundClip: 'text',
-                WebkitTextFillColor: 'transparent',
-                backgroundClip: 'text',
+                color: '#111111',
               }}
             >
               SYNVAAN
