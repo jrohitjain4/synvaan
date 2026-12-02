@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import EnquiryModal from './EnquiryModal';
 import VideoModal from './VideoModal';
+import { getItemExtras, slugify } from '../data/catalogExtras';
 import '../styles/Services.css';
 
 const API_URL = 'http://localhost:5001/api/services';
@@ -13,8 +15,6 @@ const DEFAULT_ITEMS = [
     icon: 'box',
     description:
       'Role-based barcode and smart inventory management system designed specifically for SMEs to streamline stock, operations, and efficiency.',
-    linkText: 'Get in Touch',
-    linkUrl: '#contact',
   },
   {
     id: '2',
@@ -23,8 +23,6 @@ const DEFAULT_ITEMS = [
     icon: 'file',
     description:
       'Intelligent document management and automation platform to organize, digitize, and streamline business workflows effortlessly.',
-    linkText: 'Get in Touch',
-    linkUrl: '#contact',
   },
   {
     id: '3',
@@ -33,8 +31,6 @@ const DEFAULT_ITEMS = [
     icon: 'sparkles',
     description:
       'Smart comfort and lifestyle solution crafted for superior quality, reliability, and everyday excellence.',
-    linkText: 'Get in Touch',
-    linkUrl: '#contact',
   },
   {
     id: '4',
@@ -43,8 +39,6 @@ const DEFAULT_ITEMS = [
     icon: 'users',
     description:
       'Custom iOS, Android, and cross-platform mobile applications engineered for smooth performance, intuitive UX, and scale.',
-    linkText: 'Get in Touch',
-    linkUrl: '#contact',
   },
   {
     id: '5',
@@ -53,8 +47,6 @@ const DEFAULT_ITEMS = [
     icon: 'code',
     description:
       'Modern, high-converting websites, dashboards, and full-stack web platforms built with clean architecture and speed.',
-    linkText: 'Get in Touch',
-    linkUrl: '#contact',
   },
   {
     id: '6',
@@ -63,8 +55,6 @@ const DEFAULT_ITEMS = [
     icon: 'shield',
     description:
       'End-to-end technology solutions including cloud setup, API integrations, workflow automation, and ongoing technical support.',
-    linkText: 'Get in Touch',
-    linkUrl: '#contact',
   },
 ];
 
@@ -102,13 +92,6 @@ function renderIcon(iconName) {
           <path d="M11 18h2" />
         </svg>
       );
-    case 'leaf':
-      return (
-        <svg aria-hidden="true" fill="none" height="24" viewBox="0 0 24 24" width="24" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.9">
-          <path d="M20 4C11 4 5 8.5 5 15c0 2.5 1.5 4 4 4 6.5 0 11-6 11-15Z" />
-          <path d="M4 21c2.5-5.5 6.5-8.5 12-11" />
-        </svg>
-      );
     case 'shield':
       return (
         <svg aria-hidden="true" fill="none" height="24" viewBox="0 0 24 24" width="24" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.9">
@@ -140,9 +123,7 @@ export default function Services() {
           setItems(data);
         }
       })
-      .catch(() => {
-        // Fallback to DEFAULT_ITEMS if backend is offline
-      });
+      .catch(() => {});
   }, []);
 
   const openEnquiry = (title) => {
@@ -153,121 +134,194 @@ export default function Services() {
   const products = items.filter((s) => s.category === 'Product');
   const serviceItems = items.filter((s) => s.category !== 'Product');
 
-  const renderCard = (s, idx) => {
-    const isProduct = s.category === 'Product';
-    const isSmartInventory = s.title?.toLowerCase().includes('smart inventory');
-    return (
-      <article
-        className="synvaan-service-card"
-        key={s.id || idx}
-        style={isSmartInventory ? { cursor: 'pointer' } : undefined}
-        onClick={isSmartInventory ? () => setVideoModalOpen(true) : undefined}
-      >
-        <div>
-          <div className="synvaan-card-top">
-            <div className="synvaan-card-icon-wrap">
-              <div
-                className={`synvaan-card-icon ${
-                  isProduct ? 'synvaan-icon-product' : 'synvaan-icon-service'
-                }`}
-              >
-                {renderIcon(s.icon)}
-              </div>
-              {s.category && (
-                <span
-                  className={`synvaan-card-badge ${
-                    isProduct ? 'synvaan-badge-product' : 'synvaan-badge-service'
-                  }`}
-                >
-                  {s.category}
-                </span>
-              )}
-              {isSmartInventory && (
-                <span
-                  style={{
-                    fontSize: '11px',
-                    fontWeight: 700,
-                    padding: '5px 10px',
-                    borderRadius: '999px',
-                    background: '#1f1b24',
-                    color: '#ffffff',
-                  }}
-                >
-                  ▶ Watch Demo
-                </span>
-              )}
-            </div>
-            <span className="synvaan-card-num">
-              {String(idx + 1).padStart(2, '0')}
-            </span>
-          </div>
-
-          <div className="synvaan-card-body">
-            <h3>{s.title}</h3>
-            <p>{s.description}</p>
-          </div>
-        </div>
-
-        <div className="synvaan-card-footer">
-          <button
-            type="button"
-            className="synvaan-touch-btn"
-            onClick={(e) => {
-              e.stopPropagation();
-              openEnquiry(s.title);
-            }}
-          >
-            <span>Get in Touch</span>
-            <svg aria-hidden="true" fill="none" height="17" viewBox="0 0 24 24" width="17" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2">
-              <path d="M5 12h14" />
-              <path d="m13 6 6 6-6 6" />
-            </svg>
-          </button>
-        </div>
-      </article>
-    );
-  };
+  const featuredProduct =
+    products.find((p) => p.title?.toLowerCase().includes('smart inventory')) || products[0];
+  const otherProducts = products.filter((p) => p !== featuredProduct);
 
   return (
     <>
-      {/* SECTION 1: OUR PRODUCTS */}
-      <section
-        className="HomePageNew_hrSection__8VnhW HomePageNew_section___dLsA synvaan-services-section"
-        id="products"
-      >
+      {/* SECTION 1: OUR PRODUCTS (BENTO SHOWCASE) */}
+      <section className="synvaan-products-section" id="products">
         <div className="HomePageNew_shell__Q9l3Q">
           <div className="HomePageNew_sectionHeading__Xfprd HomePageNew_sectionHeadingCentered__ZdUIn">
             <p className="HomePageNew_eyebrow__jQgOh">Our Products</p>
             <h2>Flagship products built for modern teams.</h2>
             <p>
-              Smart, reliable, and easy-to-adopt products—Smart Inventory, DocSmart, and
-              Crown Comfort—crafted to elevate everyday operations.
+              Explore Smart Inventory, DocSmart, and Crown Comfort—each crafted to simplify
+              operations and deliver measurable value.
             </p>
           </div>
 
-          <div className="synvaan-services-grid">
-            {products.map((s, idx) => renderCard(s, idx))}
+          <div className="synvaan-products-bento">
+            {featuredProduct && (() => {
+              const extras = getItemExtras(featuredProduct);
+              const slug = slugify(featuredProduct.title);
+              return (
+                <article className="synvaan-bento-featured">
+                  <div>
+                    <div className="synvaan-featured-top">
+                      <span className="synvaan-pill-flagship">{extras.badge}</span>
+                      <span className="synvaan-pill-soft">Product</span>
+                    </div>
+                    <h3>{featuredProduct.title}</h3>
+                    <p>{featuredProduct.description}</p>
+
+                    <div className="synvaan-chips-row">
+                      {extras.chips.map((chip) => (
+                        <span className="synvaan-chip" key={chip}>{chip}</span>
+                      ))}
+                    </div>
+
+                    <div className="synvaan-card-actions">
+                      <button
+                        type="button"
+                        className="synvaan-btn-gradient"
+                        onClick={() => openEnquiry(featuredProduct.title)}
+                      >
+                        <span>Get in Touch →</span>
+                      </button>
+                      <button
+                        type="button"
+                        className="synvaan-btn-outline"
+                        onClick={() => setVideoModalOpen(true)}
+                      >
+                        <span>▶ Watch Demo</span>
+                      </button>
+                      <Link className="synvaan-btn-outline" to={`/item/${slug}`}>
+                        <span>Explore Details →</span>
+                      </Link>
+                    </div>
+                  </div>
+
+                  {/* Interactive Demo Stage */}
+                  <div
+                    className="synvaan-featured-stage"
+                    onClick={() => setVideoModalOpen(true)}
+                    role="button"
+                    tabIndex={0}
+                    onKeyDown={(e) => e.key === 'Enter' && setVideoModalOpen(true)}
+                  >
+                    <div className="synvaan-stage-top">
+                      <span className="synvaan-stage-live">
+                        <i /> Product Demo Video
+                      </span>
+                      <span>Click to Play</span>
+                    </div>
+
+                    <div className="synvaan-stage-play" aria-hidden="true">
+                      <svg fill="#ffffff" height="28" viewBox="0 0 24 24" width="28">
+                        <path d="M8 5v14l11-7z" />
+                      </svg>
+                    </div>
+
+                    <div className="synvaan-stage-metrics">
+                      <div className="synvaan-stage-metric">
+                        <strong>Barcode Ready</strong>
+                        <span>Instant SKU &amp; batch scan</span>
+                      </div>
+                      <div className="synvaan-stage-metric">
+                        <strong>Role-Based</strong>
+                        <span>SME team controls</span>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+              );
+            })()}
+
+            {otherProducts.map((p) => {
+              const extras = getItemExtras(p);
+              const slug = slugify(p.title);
+              return (
+                <article className="synvaan-bento-card" key={p.id || p.title}>
+                  <div>
+                    <div className="synvaan-bento-card-head">
+                      <div className="synvaan-card-icon">{renderIcon(p.icon)}</div>
+                      <span className="synvaan-pill-soft">{extras.badge}</span>
+                    </div>
+                    <h3>{p.title}</h3>
+                    <p>{p.description}</p>
+                    <div className="synvaan-chips-row">
+                      {extras.chips.map((chip) => (
+                        <span className="synvaan-chip" key={chip}>{chip}</span>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="synvaan-card-actions">
+                    <button
+                      type="button"
+                      className="synvaan-btn-gradient"
+                      onClick={() => openEnquiry(p.title)}
+                    >
+                      <span>Get in Touch →</span>
+                    </button>
+                    <Link className="synvaan-btn-outline" to={`/item/${slug}`}>
+                      <span>Explore Page →</span>
+                    </Link>
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </div>
       </section>
 
-      {/* SECTION 2: OUR SERVICES */}
-      <section
-        className="HomePageNew_section___dLsA synvaan-services-section synvaan-services-section--white"
-        id="services"
-      >
+      {/* SECTION 2: OUR SERVICES (DARK GLASSMORPHISM SHOWCASE) */}
+      <section className="synvaan-services-dark" id="services">
         <div className="HomePageNew_shell__Q9l3Q">
           <div className="HomePageNew_sectionHeading__Xfprd HomePageNew_sectionHeadingCentered__ZdUIn">
-            <p className="HomePageNew_eyebrow__jQgOh">Our Services</p>
-            <h2>Technology services tailored to your vision.</h2>
-            <p>
+            <p className="HomePageNew_eyebrow__jQgOh HomePageNew_eyebrowLight__2MJ0N">
+              Our Services
+            </p>
+            <h2 style={{ color: '#ffffff' }}>
+              Technology services tailored to your vision.
+            </h2>
+            <p style={{ color: 'rgba(255, 255, 255, 0.72)' }}>
               From custom mobile apps and web platforms to complete end-to-end tech works,
               we build scalable digital solutions for your growth.
             </p>
           </div>
 
-          <div className="synvaan-services-grid">
-            {serviceItems.map((s, idx) => renderCard(s, idx))}
+          <div className="synvaan-services-dark-grid">
+            {serviceItems.map((s, idx) => {
+              const extras = getItemExtras(s);
+              const slug = slugify(s.title);
+              return (
+                <article className="synvaan-glass-card" key={s.id || idx}>
+                  <div>
+                    <div className="synvaan-glass-top">
+                      <div className="synvaan-glass-icon">{renderIcon(s.icon)}</div>
+                      <span className="synvaan-glass-num">
+                        {String(idx + 1).padStart(2, '0')}
+                      </span>
+                    </div>
+                    <h3>{s.title}</h3>
+                    <p>{s.description}</p>
+
+                    <div className="synvaan-dark-chips">
+                      {extras.chips.map((chip) => (
+                        <span className="synvaan-dark-chip" key={chip}>{chip}</span>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="synvaan-glass-footer">
+                    <button
+                      type="button"
+                      className="synvaan-btn-gradient"
+                      style={{ width: '100%' }}
+                      onClick={() => openEnquiry(s.title)}
+                    >
+                      <span>Get in Touch →</span>
+                    </button>
+                    <Link className="synvaan-dark-link" to={`/item/${slug}`}>
+                      <span>Explore Service Page →</span>
+                    </Link>
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </div>
 

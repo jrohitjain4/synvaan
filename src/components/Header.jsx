@@ -27,20 +27,20 @@ export default function Header() {
           </Link>
 
           <div className="hidden xl:flex flex-1 items-center justify-center gap-7">
-            <a className="relative py-1 text-sm font-medium transition-colors text-[#af1469]" href="#home">
+            <a className="relative py-1 text-sm font-medium transition-colors text-[#af1469]" href="/#home">
               Home
               <span className="absolute -bottom-1.5 left-0 right-0 mx-auto h-0.5 w-7 rounded-full bg-[#af1469]" />
             </a>
-            <a className="relative py-1 text-sm font-medium transition-colors text-[#3a3640] hover:text-[#af1469]" href="#about">
+            <a className="relative py-1 text-sm font-medium transition-colors text-[#3a3640] hover:text-[#af1469]" href="/#about">
               About
             </a>
-            <a className="relative py-1 text-sm font-medium transition-colors text-[#3a3640] hover:text-[#af1469]" href="#products">
+            <a className="relative py-1 text-sm font-medium transition-colors text-[#3a3640] hover:text-[#af1469]" href="/#products">
               Products
             </a>
-            <a className="relative py-1 text-sm font-medium transition-colors text-[#3a3640] hover:text-[#af1469]" href="#services">
+            <a className="relative py-1 text-sm font-medium transition-colors text-[#3a3640] hover:text-[#af1469]" href="/#services">
               Services
             </a>
-            <a className="relative py-1 text-sm font-medium transition-colors text-[#3a3640] hover:text-[#af1469]" href="#contact">
+            <a className="relative py-1 text-sm font-medium transition-colors text-[#3a3640] hover:text-[#af1469]" href="/#contact">
               Contact
             </a>
             <Link className="relative py-1 text-sm font-medium transition-colors text-[#3a3640] hover:text-[#af1469]" to="/privacy-policy">
