@@ -43,7 +43,11 @@ export default function YearEndNote() {
             </div>
 
             <div className="synvaan-note-signature">
-              <div className="synvaan-note-avatar">AS</div>
+              <img
+                src="/images/arwa-sabunwala.jpg"
+                alt="Arwa Sabunwala"
+                className="synvaan-note-avatar-img"
+              />
               <div>
                 <div className="synvaan-note-author">Arwa Sabunwala</div>
                 <div className="synvaan-note-role">
@@ -53,20 +57,17 @@ export default function YearEndNote() {
             </div>
           </div>
 
-          {/* Right: Video Showcase */}
-          <div className="synvaan-note-video-wrap">
-            <div className="synvaan-note-video-frame">
-              <video
-                src="/videos/smart-inventory.mp4"
-                controls
-                playsInline
-                preload="metadata"
-                style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+          {/* Right: COO Portrait Card */}
+          <div className="synvaan-note-photo-wrap">
+            <div className="synvaan-note-photo-frame">
+              <img
+                src="/images/arwa-sabunwala.jpg"
+                alt="Arwa Sabunwala — Chief Operating Officer, Synvaan and TKJ Holdings"
               />
-            </div>
-            <div className="synvaan-note-video-caption">
-              <span className="synvaan-note-dot" />
-              <span>Synvaan 2026 — Smart Inventory &amp; Project &lsquo;आई&rsquo; Highlights</span>
+              <div className="synvaan-note-photo-overlay">
+                <strong>Arwa Sabunwala</strong>
+                <span>Chief Operating Officer, Synvaan and TKJ Holdings</span>
+              </div>
             </div>
           </div>
         </div>
@@ -75,7 +76,7 @@ export default function YearEndNote() {
       <style>{`
         .synvaan-note-grid {
           display: grid;
-          grid-template-columns: 1.2fr 0.85fr;
+          grid-template-columns: 1.25fr 0.85fr;
           gap: 44px;
           align-items: center;
         }
@@ -130,17 +131,13 @@ export default function YearEndNote() {
           padding-top: 20px;
           border-top: 1px solid #f2eaee;
         }
-        .synvaan-note-avatar {
-          width: 46px;
-          height: 46px;
+        .synvaan-note-avatar-img {
+          width: 48px;
+          height: 48px;
           border-radius: 50%;
-          background: linear-gradient(135deg, #af1469 0%, #e76b2c 100%);
-          color: #ffffff;
-          font-weight: 700;
-          font-size: 15px;
-          display: flex;
-          align-items: center;
-          justify-content: center;
+          object-fit: cover;
+          object-position: center top;
+          border: 2px solid #af1469;
           flex-shrink: 0;
         }
         .synvaan-note-author {
@@ -153,34 +150,45 @@ export default function YearEndNote() {
           color: #af1469;
           font-weight: 600;
         }
-        .synvaan-note-video-wrap {
+        .synvaan-note-photo-wrap {
           display: flex;
-          flex-direction: column;
-          gap: 12px;
+          justify-content: center;
         }
-        .synvaan-note-video-frame {
+        .synvaan-note-photo-frame {
+          position: relative;
+          width: 100%;
+          max-width: 420px;
           border-radius: 24px;
           overflow: hidden;
-          background: #16121b;
           border: 1px solid rgba(175, 20, 105, 0.16);
-          box-shadow: 0 20px 46px rgba(31, 27, 36, 0.14);
-          max-height: 520px;
+          box-shadow: 0 22px 48px rgba(31, 27, 36, 0.14);
+          aspect-ratio: 4 / 5;
         }
-        .synvaan-note-video-caption {
-          display: flex;
-          align-items: center;
-          gap: 8px;
-          font-size: 13px;
-          font-weight: 600;
-          color: #5c5563;
-          padding-left: 6px;
+        .synvaan-note-photo-frame img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          object-position: center top;
+          display: block;
         }
-        .synvaan-note-dot {
-          width: 8px;
-          height: 8px;
-          border-radius: 50%;
-          background: linear-gradient(135deg, #af1469 0%, #e76b2c 100%);
-          flex-shrink: 0;
+        .synvaan-note-photo-overlay {
+          position: absolute;
+          bottom: 0;
+          left: 0;
+          right: 0;
+          padding: 36px 24px 22px;
+          background: linear-gradient(to top, rgba(26, 22, 32, 0.88) 0%, rgba(26, 22, 32, 0.45) 60%, transparent 100%);
+          color: #ffffff;
+        }
+        .synvaan-note-photo-overlay strong {
+          display: block;
+          font-size: 18px;
+          font-weight: 700;
+          margin-bottom: 2px;
+        }
+        .synvaan-note-photo-overlay span {
+          font-size: 12.5px;
+          color: rgba(255, 255, 255, 0.85);
         }
         @media (max-width: 960px) {
           .synvaan-note-grid {
