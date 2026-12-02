@@ -34,6 +34,9 @@ export default function Header() {
             <a className="relative py-1 text-sm font-medium transition-colors text-[#3a3640] hover:text-[#af1469]" href="#about">
               About
             </a>
+            <a className="relative py-1 text-sm font-medium transition-colors text-[#3a3640] hover:text-[#af1469]" href="#products">
+              Products
+            </a>
             <a className="relative py-1 text-sm font-medium transition-colors text-[#3a3640] hover:text-[#af1469]" href="#services">
               Services
             </a>

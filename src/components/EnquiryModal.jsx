@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import '../styles/EnquiryModal.css';
 
-const ENQUIRY_API = 'http://localhost:5000/api/enquiries';
+const ENQUIRY_API = 'http://localhost:5001/api/enquiries';
 
 export default function EnquiryModal({ isOpen, onClose, selectedService, servicesList = [] }) {
   const [name, setName] = useState('');

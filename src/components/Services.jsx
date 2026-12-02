@@ -2,9 +2,9 @@ import { useEffect, useState } from 'react';
 import EnquiryModal from './EnquiryModal';
 import '../styles/Services.css';
 
-const API_URL = 'http://localhost:5000/api/services';
+const API_URL = 'http://localhost:5001/api/services';
 
-const DEFAULT_SERVICES = [
+const DEFAULT_ITEMS = [
   {
     id: '1',
     title: 'Smart Inventory',
@@ -37,11 +37,31 @@ const DEFAULT_SERVICES = [
   },
   {
     id: '4',
-    title: 'App, Web & All Tech Works',
+    title: 'App Development',
+    category: 'Service',
+    icon: 'users',
+    description:
+      'Custom iOS, Android, and cross-platform mobile applications engineered for smooth performance, intuitive UX, and scale.',
+    linkText: 'Get in Touch',
+    linkUrl: '#contact',
+  },
+  {
+    id: '5',
+    title: 'Web Development',
     category: 'Service',
     icon: 'code',
     description:
-      'Custom web applications, mobile apps, cloud integrations, and end-to-end technology solutions tailored to accelerate your business growth.',
+      'Modern, high-converting websites, dashboards, and full-stack web platforms built with clean architecture and speed.',
+    linkText: 'Get in Touch',
+    linkUrl: '#contact',
+  },
+  {
+    id: '6',
+    title: 'All Tech Works',
+    category: 'Service',
+    icon: 'shield',
+    description:
+      'End-to-end technology solutions including cloud setup, API integrations, workflow automation, and ongoing technical support.',
     linkText: 'Get in Touch',
     linkUrl: '#contact',
   },
@@ -77,9 +97,8 @@ function renderIcon(iconName) {
     case 'users':
       return (
         <svg aria-hidden="true" fill="none" height="24" viewBox="0 0 24 24" width="24" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.9">
-          <circle cx="9" cy="8" r="3" />
-          <path d="M3.5 19a5.5 5.5 0 0 1 11 0" />
-          <path d="M16 5.5a3 3 0 0 1 0 5.8M17 14a5 5 0 0 1 3.5 5" />
+          <rect x="6" y="2" width="12" height="20" rx="2.5" />
+          <path d="M11 18h2" />
         </svg>
       );
     case 'leaf':
@@ -107,7 +126,7 @@ function renderIcon(iconName) {
 }
 
 export default function Services() {
-  const [services, setServices] = useState(DEFAULT_SERVICES);
+  const [items, setItems] = useState(DEFAULT_ITEMS);
   const [modalOpen, setModalOpen] = useState(false);
   const [selectedService, setSelectedService] = useState('');
 
@@ -116,11 +135,11 @@ export default function Services() {
       .then((res) => (res.ok ? res.json() : Promise.reject()))
       .then((data) => {
         if (Array.isArray(data) && data.length > 0) {
-          setServices(data);
+          setItems(data);
         }
       })
       .catch(() => {
-        // Fallback to DEFAULT_SERVICES if backend is offline
+        // Fallback to DEFAULT_ITEMS if backend is offline
       });
   }, []);
 
@@ -129,8 +148,8 @@ export default function Services() {
     setModalOpen(true);
   };
 
-  const products = services.filter((s) => s.category === 'Product');
-  const serviceItems = services.filter((s) => s.category !== 'Product');
+  const products = items.filter((s) => s.category === 'Product');
+  const serviceItems = items.filter((s) => s.category !== 'Product');
 
   const renderCard = (s, idx) => {
     const isProduct = s.category === 'Product';
@@ -185,51 +204,55 @@ export default function Services() {
   };
 
   return (
-    <section
-      className="HomePageNew_hrSection__8VnhW HomePageNew_section___dLsA synvaan-services-section"
-      id="services"
-    >
-      <div className="HomePageNew_shell__Q9l3Q">
-        <div className="HomePageNew_sectionHeading__Xfprd HomePageNew_sectionHeadingCentered__ZdUIn">
-          <p className="HomePageNew_eyebrow__jQgOh">Our Products &amp; Services</p>
-          <h2>Solutions built to power your business growth.</h2>
-          <p>
-            Explore our products—Smart Inventory, DocSmart, and Crown Comfort—alongside
-            App, Web &amp; All Tech Works services tailored for modern businesses.
-          </p>
+    <>
+      {/* SECTION 1: OUR PRODUCTS */}
+      <section
+        className="HomePageNew_hrSection__8VnhW HomePageNew_section___dLsA synvaan-services-section"
+        id="products"
+      >
+        <div className="HomePageNew_shell__Q9l3Q">
+          <div className="HomePageNew_sectionHeading__Xfprd HomePageNew_sectionHeadingCentered__ZdUIn">
+            <p className="HomePageNew_eyebrow__jQgOh">Our Products</p>
+            <h2>Flagship products built for modern teams.</h2>
+            <p>
+              Smart, reliable, and easy-to-adopt products—Smart Inventory, DocSmart, and
+              Crown Comfort—crafted to elevate everyday operations.
+            </p>
+          </div>
+
+          <div className="synvaan-services-grid">
+            {products.map((s, idx) => renderCard(s, idx))}
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 2: OUR SERVICES */}
+      <section
+        className="HomePageNew_section___dLsA synvaan-services-section synvaan-services-section--white"
+        id="services"
+      >
+        <div className="HomePageNew_shell__Q9l3Q">
+          <div className="HomePageNew_sectionHeading__Xfprd HomePageNew_sectionHeadingCentered__ZdUIn">
+            <p className="HomePageNew_eyebrow__jQgOh">Our Services</p>
+            <h2>Technology services tailored to your vision.</h2>
+            <p>
+              From custom mobile apps and web platforms to complete end-to-end tech works,
+              we build scalable digital solutions for your growth.
+            </p>
+          </div>
+
+          <div className="synvaan-services-grid">
+            {serviceItems.map((s, idx) => renderCard(s, idx))}
+          </div>
         </div>
 
-        {products.length > 0 && (
-          <div className="synvaan-group-block">
-            <div className="synvaan-group-label">Our Products</div>
-            <div className="synvaan-services-grid">
-              {products.map((s, idx) => renderCard(s, idx))}
-            </div>
-          </div>
-        )}
-
-        {serviceItems.length > 0 && (
-          <div className="synvaan-group-block" style={{ marginTop: products.length > 0 ? '48px' : 0 }}>
-            <div className="synvaan-group-label">Our Services</div>
-            <div
-              className={
-                serviceItems.length === 1
-                  ? 'synvaan-services-grid synvaan-services-grid--single'
-                  : 'synvaan-services-grid'
-              }
-            >
-              {serviceItems.map((s, idx) => renderCard(s, idx))}
-            </div>
-          </div>
-        )}
-      </div>
-
-      <EnquiryModal
-        isOpen={modalOpen}
-        onClose={() => setModalOpen(false)}
-        selectedService={selectedService}
-        servicesList={services}
-      />
-    </section>
+        <EnquiryModal
+          isOpen={modalOpen}
+          onClose={() => setModalOpen(false)}
+          selectedService={selectedService}
+          servicesList={items}
+        />
+      </section>
+    </>
   );
 }
