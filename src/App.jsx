@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import HomePage from './pages/HomePage';
 import PrivacyPolicy from './pages/PrivacyPolicy';
 import Preloader from './components/Preloader';
+import WhatsAppFloat from './components/WhatsAppFloat';
 import './styles/About.css';
 
 export default function App() {
@@ -15,6 +16,7 @@ export default function App() {
         <Route path="/" element={<HomePage />} />
         <Route path="/privacy-policy" element={<PrivacyPolicy />} />
       </Routes>
+      <WhatsAppFloat />
     </BrowserRouter>
   );
 }
