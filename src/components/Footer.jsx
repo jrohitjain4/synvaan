@@ -30,11 +30,6 @@ export default function Footer() {
             </p>
             <div style={{ marginTop: '20px', fontSize: '13px', lineHeight: 1.8 }}>
               <p>
-                <a href="tel:+918180885474" style={{ color: 'rgba(255,255,255,0.82)', textDecoration: 'none' }}>
-                  +91 81808 85474
-                </a>
-              </p>
-              <p>
                 <a href="mailto:contact@synvaan.com" style={{ color: 'rgba(255,255,255,0.82)', textDecoration: 'none' }}>
                   contact@synvaan.com
                 </a>

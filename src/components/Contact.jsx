@@ -14,10 +14,6 @@ export default function Contact() {
             <a href="mailto:contact@synvaan.com" style={{ color: 'white', fontWeight: 600, textDecoration: 'none' }}>contact@synvaan.com</a>
           </div>
           <div style={{ background: 'rgba(255, 255, 255, 0.1)', border: '1px solid rgba(255, 255, 255, 0.2)', borderRadius: '14px', padding: '16px 24px', color: 'white', display: 'flex', alignItems: 'center', gap: '12px' }}>
-            <span style={{ fontSize: '20px' }}>📞</span>
-            <a href="tel:+918180885474" style={{ color: 'white', fontWeight: 600, textDecoration: 'none' }}>+91 81808 85474</a>
-          </div>
-          <div style={{ background: 'rgba(255, 255, 255, 0.1)', border: '1px solid rgba(255, 255, 255, 0.2)', borderRadius: '14px', padding: '16px 24px', color: 'white', display: 'flex', alignItems: 'center', gap: '12px' }}>
             <span style={{ fontSize: '20px' }}>📍</span>
             <span style={{ fontSize: '14px' }}>Undri City Centre, 3rd Floor, Office no 302A, Undri, Pune 411060</span>
           </div>
