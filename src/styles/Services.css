@@ -176,3 +176,22 @@
     grid-template-columns: 1fr;
   }
 }
+
+.synvaan-group-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.4px;
+  color: #af1469;
+  margin-bottom: 18px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(175, 20, 105, 0.07);
+}
+
+.synvaan-services-grid--single {
+  grid-template-columns: minmax(0, 560px);
+}

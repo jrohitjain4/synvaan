@@ -7,11 +7,11 @@ const API_URL = 'http://localhost:5000/api/services';
 const DEFAULT_SERVICES = [
   {
     id: '1',
-    title: 'Inventory Management',
+    title: 'Smart Inventory',
     category: 'Product',
     icon: 'box',
     description:
-      'Role-based barcode and inventory management system designed specifically for SMEs to streamline stock, operations, and efficiency.',
+      'Role-based barcode and smart inventory management system designed specifically for SMEs to streamline stock, operations, and efficiency.',
     linkText: 'Get in Touch',
     linkUrl: '#contact',
   },
@@ -27,11 +27,21 @@ const DEFAULT_SERVICES = [
   },
   {
     id: '3',
-    title: 'Web & App Development Services',
+    title: 'Crown Comfort',
+    category: 'Product',
+    icon: 'sparkles',
+    description:
+      'Smart comfort and lifestyle solution crafted for superior quality, reliability, and everyday excellence.',
+    linkText: 'Get in Touch',
+    linkUrl: '#contact',
+  },
+  {
+    id: '4',
+    title: 'App, Web & All Tech Works',
     category: 'Service',
     icon: 'code',
     description:
-      'Custom full-stack web applications, mobile apps, and scalable digital platforms tailored to accelerate your business growth.',
+      'Custom web applications, mobile apps, cloud integrations, and end-to-end technology solutions tailored to accelerate your business growth.',
     linkText: 'Get in Touch',
     linkUrl: '#contact',
   },
@@ -119,6 +129,61 @@ export default function Services() {
     setModalOpen(true);
   };
 
+  const products = services.filter((s) => s.category === 'Product');
+  const serviceItems = services.filter((s) => s.category !== 'Product');
+
+  const renderCard = (s, idx) => {
+    const isProduct = s.category === 'Product';
+    return (
+      <article className="synvaan-service-card" key={s.id || idx}>
+        <div>
+          <div className="synvaan-card-top">
+            <div className="synvaan-card-icon-wrap">
+              <div
+                className={`synvaan-card-icon ${
+                  isProduct ? 'synvaan-icon-product' : 'synvaan-icon-service'
+                }`}
+              >
+                {renderIcon(s.icon)}
+              </div>
+              {s.category && (
+                <span
+                  className={`synvaan-card-badge ${
+                    isProduct ? 'synvaan-badge-product' : 'synvaan-badge-service'
+                  }`}
+                >
+                  {s.category}
+                </span>
+              )}
+            </div>
+            <span className="synvaan-card-num">
+              {String(idx + 1).padStart(2, '0')}
+            </span>
+          </div>
+
+          <div className="synvaan-card-body">
+            <h3>{s.title}</h3>
+            <p>{s.description}</p>
+          </div>
+        </div>
+
+        <div className="synvaan-card-footer">
+          <button
+            type="button"
+            className="synvaan-touch-btn"
+            onClick={() => openEnquiry(s.title)}
+          >
+            <span>Get in Touch</span>
+            <svg aria-hidden="true" fill="none" height="17" viewBox="0 0 24 24" width="17" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2">
+              <path d="M5 12h14" />
+              <path d="m13 6 6 6-6 6" />
+            </svg>
+          </button>
+        </div>
+      </article>
+    );
+  };
+
   return (
     <section
       className="HomePageNew_hrSection__8VnhW HomePageNew_section___dLsA synvaan-services-section"
@@ -129,64 +194,34 @@ export default function Services() {
           <p className="HomePageNew_eyebrow__jQgOh">Our Products &amp; Services</p>
           <h2>Solutions built to power your business growth.</h2>
           <p>
-            Explore our flagship products—Inventory Management and DocSmart—alongside custom
-            Web &amp; App Development services designed for modern businesses.
+            Explore our products—Smart Inventory, DocSmart, and Crown Comfort—alongside
+            App, Web &amp; All Tech Works services tailored for modern businesses.
           </p>
         </div>
 
-        <div className="synvaan-services-grid">
-          {services.map((s, idx) => {
-            const isProduct = s.category === 'Product';
-            return (
-              <article className="synvaan-service-card" key={s.id || idx}>
-                <div>
-                  <div className="synvaan-card-top">
-                    <div className="synvaan-card-icon-wrap">
-                      <div
-                        className={`synvaan-card-icon ${
-                          isProduct ? 'synvaan-icon-product' : 'synvaan-icon-service'
-                        }`}
-                      >
-                        {renderIcon(s.icon)}
-                      </div>
-                      {s.category && (
-                        <span
-                          className={`synvaan-card-badge ${
-                            isProduct ? 'synvaan-badge-product' : 'synvaan-badge-service'
-                          }`}
-                        >
-                          {s.category}
-                        </span>
-                      )}
-                    </div>
-                    <span className="synvaan-card-num">
-                      {String(idx + 1).padStart(2, '0')}
-                    </span>
-                  </div>
+        {products.length > 0 && (
+          <div className="synvaan-group-block">
+            <div className="synvaan-group-label">Our Products</div>
+            <div className="synvaan-services-grid">
+              {products.map((s, idx) => renderCard(s, idx))}
+            </div>
+          </div>
+        )}
 
-                  <div className="synvaan-card-body">
-                    <h3>{s.title}</h3>
-                    <p>{s.description}</p>
-                  </div>
-                </div>
-
-                <div className="synvaan-card-footer">
-                  <button
-                    type="button"
-                    className="synvaan-touch-btn"
-                    onClick={() => openEnquiry(s.title)}
-                  >
-                    <span>Get in Touch</span>
-                    <svg aria-hidden="true" fill="none" height="17" viewBox="0 0 24 24" width="17" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2">
-                      <path d="M5 12h14" />
-                      <path d="m13 6 6 6-6 6" />
-                    </svg>
-                  </button>
-                </div>
-              </article>
-            );
-          })}
-        </div>
+        {serviceItems.length > 0 && (
+          <div className="synvaan-group-block" style={{ marginTop: products.length > 0 ? '48px' : 0 }}>
+            <div className="synvaan-group-label">Our Services</div>
+            <div
+              className={
+                serviceItems.length === 1
+                  ? 'synvaan-services-grid synvaan-services-grid--single'
+                  : 'synvaan-services-grid'
+              }
+            >
+              {serviceItems.map((s, idx) => renderCard(s, idx))}
+            </div>
+          </div>
+        )}
       </div>
 
       <EnquiryModal
