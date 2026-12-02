@@ -1,6 +1,7 @@
 import Header from '../components/Header';
 import Hero from '../components/Hero';
 import About from '../components/About';
+import YearEndNote from '../components/YearEndNote';
 import Services from '../components/Services';
 import Expenses from '../components/Expenses';
 import AccountsPayable from '../components/AccountsPayable';
@@ -23,6 +24,7 @@ export default function HomePage() {
         >
           <Hero />
           <About />
+          <YearEndNote />
           <Services />
           <Expenses />
           <AccountsPayable />

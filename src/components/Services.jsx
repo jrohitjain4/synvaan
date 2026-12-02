@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import EnquiryModal from './EnquiryModal';
+import VideoModal from './VideoModal';
 import '../styles/Services.css';
 
 const API_URL = 'http://localhost:5001/api/services';
@@ -129,6 +130,7 @@ export default function Services() {
   const [items, setItems] = useState(DEFAULT_ITEMS);
   const [modalOpen, setModalOpen] = useState(false);
   const [selectedService, setSelectedService] = useState('');
+  const [videoModalOpen, setVideoModalOpen] = useState(false);
 
   useEffect(() => {
     fetch(API_URL)
@@ -153,8 +155,14 @@ export default function Services() {
 
   const renderCard = (s, idx) => {
     const isProduct = s.category === 'Product';
+    const isSmartInventory = s.title?.toLowerCase().includes('smart inventory');
     return (
-      <article className="synvaan-service-card" key={s.id || idx}>
+      <article
+        className="synvaan-service-card"
+        key={s.id || idx}
+        style={isSmartInventory ? { cursor: 'pointer' } : undefined}
+        onClick={isSmartInventory ? () => setVideoModalOpen(true) : undefined}
+      >
         <div>
           <div className="synvaan-card-top">
             <div className="synvaan-card-icon-wrap">
@@ -174,6 +182,20 @@ export default function Services() {
                   {s.category}
                 </span>
               )}
+              {isSmartInventory && (
+                <span
+                  style={{
+                    fontSize: '11px',
+                    fontWeight: 700,
+                    padding: '5px 10px',
+                    borderRadius: '999px',
+                    background: '#1f1b24',
+                    color: '#ffffff',
+                  }}
+                >
+                  ▶ Watch Demo
+                </span>
+              )}
             </div>
             <span className="synvaan-card-num">
               {String(idx + 1).padStart(2, '0')}
@@ -190,7 +212,10 @@ export default function Services() {
           <button
             type="button"
             className="synvaan-touch-btn"
-            onClick={() => openEnquiry(s.title)}
+            onClick={(e) => {
+              e.stopPropagation();
+              openEnquiry(s.title);
+            }}
           >
             <span>Get in Touch</span>
             <svg aria-hidden="true" fill="none" height="17" viewBox="0 0 24 24" width="17" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2">
@@ -251,6 +276,13 @@ export default function Services() {
           onClose={() => setModalOpen(false)}
           selectedService={selectedService}
           servicesList={items}
+        />
+
+        <VideoModal
+          isOpen={videoModalOpen}
+          onClose={() => setVideoModalOpen(false)}
+          title="Smart Inventory — Product Demo"
+          videoSrc="/videos/smart-inventory.mp4"
         />
       </section>
     </>
